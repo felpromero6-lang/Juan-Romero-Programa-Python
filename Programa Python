@@ -1,0 +1,60 @@
+"""
+Fase 5 - Evaluación Final POA
+Curso: Fundamentos de Programación
+Problema 1: Clasificación del nivel de compromiso de sesiones de clientes.
+
+Cada fila de la matriz contiene:
+[ID del cliente, duración de la sesión en segundos, número de clics]
+"""
+
+def clasificar_compromiso(duracion, clics):
+    """
+    Determina el nivel de compromiso de una sesión.
+
+    Alto: duración > 180 segundos y clics > 8.
+    Bajo: duración < 60 segundos o clics < 3.
+    Medio: cualquier otro caso.
+    """
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+
+def generar_informe(matriz_sesiones):
+    """Recorre la matriz y muestra el ID y la clasificación de cada cliente."""
+    print("\nINFORME DE NIVEL DE COMPROMISO DE LAS SESIONES")
+    print("-" * 55)
+    print("{:<15} {:<20}".format("ID DEL CLIENTE", "CLASIFICACIÓN"))
+    print("-" * 55)
+
+    for sesion in matriz_sesiones:
+        id_cliente = sesion[0]
+        duracion = sesion[1]
+        clics = sesion[2]
+
+        nivel = clasificar_compromiso(duracion, clics)
+        print("{:<15} {:<20}".format(id_cliente, nivel))
+
+    print("-" * 55)
+
+
+def main():
+    # Matriz inicial con seis sesiones de clientes.
+    # Formato: [ID del cliente, duración en segundos, número de clics]
+    matriz_sesiones = [
+        ["C001", 240, 12],
+        ["C002", 45, 5],
+        ["C003", 120, 2],
+        ["C004", 150, 6],
+        ["C005", 200, 8],
+        ["C006", 180, 9]
+    ]
+
+    generar_informe(matriz_sesiones)
+
+
+if __name__ == "__main__":
+    main()
